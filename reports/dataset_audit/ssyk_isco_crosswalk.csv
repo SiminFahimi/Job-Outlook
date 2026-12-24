@@ -1,0 +1,401 @@
+ssyk4,label_sv,isco4,n_esco
+0110,Officerare,0110,1
+0210,Specialistofficerare,0210,1
+0310,Soldater m.fl.,0310,0
+1111,Politiker,1111,3
+1112,"General-, landstings- och kommundirektörer m.fl.",1112,5
+1113,Chefstjänstemän i intresseorganisationer,1114,1
+1120,Verkställande direktörer m.fl.,1120,9
+1210,Ekonomi- och finanschefer,1211,3
+1220,Personal- och HR-chefer,1212,1
+1230,Förvaltnings- och planeringschefer,1213;1219,7
+1240,"Informations-, kommunikations- och PR-chefer",1222,3
+1250,Försäljnings- och marknadschefer,1221,3
+1290,Övriga administrations- och servicechefer,1219,4
+1310,IT-chefer,1330,4
+1320,"Inköps-, logistik- och transportchefer",1324;1330,7
+1330,Forsknings- och utvecklingschefer,1223,5
+1340,Chefer inom arkitekt- och ingenjörsverksamhet,1213,0
+1350,Fastighets- och förvaltningschefer,1219,1
+1360,"Driftchefer inom bygg, anläggning och gruva",1322;1323,1
+1370,Produktionschefer inom tillverkning,1321,3
+1380,Förvaltare inom skogsbruk och lantbruk m.fl.,1311;6111,0
+1410,Chefer inom grund- och gymnasieskola samt vuxenutbildning,1345,6
+1420,Chefer inom förskoleverksamhet,1341,2
+1490,Övriga chefer inom utbildning,1345,0
+1510,Chefer inom hälso- och sjukvård,1342,1
+1520,Chefer inom socialt och kurativt arbete,1344,0
+1530,Chefer inom äldreomsorg,1343,1
+1540,Chefer och ledare inom trossamfund,2636,0
+1590,Övriga chefer inom samhällsservice,1349,4
+1610,"Chefer inom bank, finans och försäkring",1346,1
+1710,Hotell- och konferenschefer,1411,1
+1720,Restaurang- och kökschefer,1412,1
+1730,Chefer inom handel,1420,7
+1740,"Chefer inom friskvård, sport och fritid",1213;1431,3
+1790,Övriga chefer inom övrig servicenäring,1439,3
+2111,Fysiker och astronomer,2111,3
+2112,Meteorologer,2112,1
+2113,Kemister,2113,3
+2114,Geologer och geofysiker m.fl.,2114,9
+2121,Matematiker och aktuarier,2120,2
+2122,Statistiker,2120,2
+2131,Cell- och molekylärbiologer m.fl.,2131;2265,8
+2132,Växt- och djurbiologer,2131,3
+2133,Farmakologer och biomedicinare,2131,2
+2134,Specialister och rådgivare inom lantbruk m.m.,2132;3142,5
+2135,Specialister och rådgivare inom skogsbruk,2132;3143;6224,5
+2141,Civilingenjörsyrken inom logistik och produktionsplanering,2141,4
+2142,Civilingenjörsyrken inom bygg och anläggning,2142,3
+2143,Civilingenjörsyrken inom elektroteknik,2151;2152;2153,7
+2144,Civilingenjörsyrken inom maskinteknik,2144,6
+2145,Civilingenjörsyrken inom kemi och kemiteknik,2145,1
+2146,Civilingenjörsyrken inom gruvteknik och metallurgi,2146,6
+2149,Övriga civilingenjörsyrken,2149,2
+2161,Arkitekter m.fl.,2161,2
+2162,Landskapsarkitekter,2162,1
+2163,Planeringsarkitekter m.fl.,2164,1
+2164,Lantmätare,2165,1
+2171,Industridesigner,2163,2
+2172,Grafiska formgivare m.fl.,2166,2
+2173,Designer inom spel och digitala medier,2166,6
+2179,Övriga designer och formgivare,2163,3
+2181,"Arbetsmiljöingenjörer, yrkes- och miljöhygieniker",2263,4
+2182,Miljö- och hälsoskyddsinspektörer,3257,6
+2183,Specialister inom miljöskydd och miljöteknik,2133;2143,7
+2211,Specialistläkare,2212,0
+2212,ST-läkare,2211,0
+2213,AT-läkare,2211,0
+2219,Övriga läkare,2211,1
+2221,Grundutbildade sjuksköterskor,2221,2
+2222,Barnmorskor,2222,1
+2223,Anestesisjuksköterskor,2221,1
+2224,Distriktssköterskor,2221,1
+2225,Psykiatrisjuksköterskor,2221,0
+2226,Ambulanssjuksköterskor m.fl.,2221,0
+2227,Geriatriksjuksköterskor,2221,0
+2228,Intensivvårdssjuksköterskor,2221,0
+2231,Operationssjuksköterskor,2221,0
+2232,Barnsjuksköterskor,2221,0
+2233,Skolsköterskor,2221,0
+2234,Företagssköterskor,2221,0
+2235,Röntgensjuksköterskor,3211,0
+2239,Övriga specialistsjuksköterskor,2221,1
+2241,Psykologer,2634,1
+2242,Psykoterapeuter,2634,1
+2250,Veterinärer,2250,3
+2260,Tandläkare,2261,1
+2271,Kiropraktorer och naprapater m.fl.,2269,3
+2272,Fysioterapeuter och sjukgymnaster,2264,3
+2273,Arbetsterapeuter,2269,1
+2281,Apotekare,2262,4
+2282,Dietister,2265,1
+2283,Audionomer och logopeder,2266,1
+2284,Optiker,2267,2
+2289,Övriga specialister inom hälso- och sjukvård,2269,3
+2311,Professorer,2310,0
+2312,Universitets- och högskolelektorer,2310,2
+2313,Forskarassistenter m.fl.,2310,0
+2314,Doktorander,2310,0
+2319,Övriga universitets- och högskolelärare,2310,0
+2320,Lärare i yrkesämnen,2320,1
+2330,Gymnasielärare,2330,1
+2341,Grundskollärare,2341,0
+2342,Fritidspedagoger,2342,0
+2343,Förskollärare,2342,1
+2351,Speciallärare och specialpedagoger m.fl.,2351;2352,1
+2352,Studie- och yrkesvägledare,2423,0
+2359,Övriga pedagoger med teoretisk specialistkompetens,2353;2354;2355;2359,8
+2411,Revisorer m.fl.,2411,1
+2412,Controller,2411,1
+2413,Finansanalytiker och investeringsrådgivare m.fl.,2412;2413,2
+2414,Traders och fondförvaltare,2412,4
+2415,Nationalekonomer och makroanalytiker m.fl.,2631,2
+2419,Övriga ekonomer,2411;2412;2413,1
+2421,Lednings- och organisationsutvecklare,2421,3
+2422,Planerare och utredare m.fl.,2421;2422,20
+2423,Personal- och HR-specialister,2423,1
+2431,Marknadsanalytiker och marknadsförare m.fl.,2431,4
+2432,"Informatörer, kommunikatörer och PR-specialister",2432,1
+2511,Systemanalytiker och IT-arkitekter m.fl.,2511,10
+2512,Mjukvaru- och systemutvecklare m.fl.,2511;2512;2513;2514;2521,4
+2513,Utvecklare inom spel och digitala media,2513,1
+2514,Systemtestare och testledare,2519,2
+2515,Systemförvaltare m.fl.,2522,1
+2516,IT-säkerhetsspecialister,2529,5
+2519,Övriga IT-specialister,2519,3
+2611,Advokater,2611,1
+2612,Domare,2612,1
+2613,Åklagare,2611,1
+2614,Affärs- och företagsjurister,2619,2
+2615,Förvaltnings- och organisationsjurister,2619,1
+2619,Övriga jurister,2619,1
+2621,Museiintendenter m.fl.,2621,3
+2622,Bibliotekarier och arkivarier,2621;2622,3
+2623,Arkeologer och specialister inom humaniora m.m.,2632;2633,5
+2641,Författare m.fl.,2641,5
+2642,Journalister m.fl.,2642,7
+2643,"Översättare, tolkar och lingvister m.fl.",2643,6
+2651,Bildkonstnärer m.fl.,2651;3433;7318;7323;7522,7
+2652,"Musiker, sångare och kompositörer",2652,7
+2653,Koreografer och dansare,2653,4
+2654,"Regissörer och producenter av film, teater m.m.",2654,3
+2655,Skådespelare,2655,3
+2661,Socialsekreterare,2635,10
+2662,Kuratorer,2635,1
+2663,Biståndsbedömare m.fl.,3412,3
+2669,Övriga yrken inom socialt arbete,2635,2
+2671,Präster,2636,0
+2672,Diakoner,2635,0
+3111,"Ingenjörer och tekniker inom industri, logistik och produktionsplanering",3115;3323,1
+3112,Ingenjörer och tekniker inom bygg och anläggning,3112,5
+3113,Ingenjörer och tekniker inom elektroteknik,3113;3114;3522,7
+3114,Ingenjörer och tekniker inom maskinteknik,3115,5
+3115,Ingenjörer och tekniker inom kemi och kemiteknik,3116;3119,6
+3116,Ingenjörer och tekniker inom gruvteknik och metallurgi,3117,2
+3117,GIS- och kartingenjörer,3118,3
+3119,Övriga ingenjörer och tekniker,3119,3
+3121,"Arbetsledare inom bygg, anläggning och gruva",3121;3123,11
+3122,Arbetsledare inom tillverkning,3122,0
+3151,Maskinbefäl,3151,3
+3152,Fartygsbefäl m.fl.,3152,4
+3153,Piloter m.fl.,3153,7
+3154,Flygledare,3154,3
+3155,Flygtekniker,3155,4
+3211,"Tekniker, bilddiagnostik och medicinteknisk utrustning",3211,2
+3212,Biomedicinska analytiker m.fl.,3212,2
+3213,Receptarier,3213,1
+3214,Tandtekniker och ortopedingenjörer m.fl.,3214,4
+3215,Laboratorieingenjörer,3111;3142,2
+3230,Terapeuter inom alternativmedicin,3230;3255,2
+3240,Djursjukskötare m.fl.,3240,1
+3250,Tandhygienister,3251,1
+3311,Mäklare inom finans,3311,1
+3312,Banktjänstemän,3312;4211,5
+3313,Redovisningsekonomer,3313,1
+3314,Skadereglerare och värderare,3315,2
+3321,Försäkringssäljare och försäkringsrådgivare,3321,3
+3322,Företagssäljare,2433;2434;3322,5
+3323,Inköpare och upphandlare,3323,2
+3324,Ordersamordnare m.fl.,3339,0
+3331,Speditörer och transportmäklare,3324;3331,4
+3332,Evenemangs- och reseproducenter m.fl.,3332;3339,1
+3333,Arbetsförmedlare,3333,1
+3334,Fastighetsmäklare,3334,1
+3335,Fastighetsförvaltare,3334,1
+3339,Övriga förmedlare,3339,4
+3341,Gruppledare för kontorspersonal,3341,3
+3342,Domstols- och juristsekreterare m.fl.,3342;3411,5
+3343,Chefssekreterare och VD-assistenter m.fl.,3343,3
+3351,Tull- och kustbevakningstjänstemän,3351,2
+3352,Skattehandläggare,3352,3
+3353,Socialförsäkringshandläggare,3353,0
+3354,Säkerhetsinspektörer m.fl.,3115;3257,4
+3355,Brandingenjörer och byggnadsinspektörer m.fl.,3112,7
+3359,Övriga handläggare,3343;3354;3359,2
+3360,Poliser,3355;5412,1
+3411,Behandlingsassistenter och socialpedagoger m.fl.,3412,4
+3412,Pastorer m.fl.,3413,0
+3421,Professionella idrottsutövare,3421,1
+3422,Idrottstränare och instruktörer m.fl.,3422;3423,8
+3423,Fritidsledare m.fl.,3423,3
+3424,Friskvårdskonsulenter och hälsopedagoger m.fl.,3423,0
+3431,Fotografer,3431;3521,2
+3432,"Inredare, dekoratörer och scenografer m.fl.",3432,7
+3433,Inspicienter och scriptor m.fl.,3435,7
+3439,Övriga yrken inom kultur och underhållning,2656;2659;3435,5
+3441,Trafiklärare,5165,1
+3449,Övriga utbildare och instruktörer,2353;2354;2355;2356;2359;2424,3
+3451,Köksmästare och souschefer,3434,1
+3452,Storhushållsföreståndare,3434,0
+3511,"Drifttekniker, IT",3511,1
+3512,"Supporttekniker, IT",3512,1
+3513,Systemadministratörer,2521;2522,2
+3514,Nätverks- och systemtekniker m.fl.,2523;3513,4
+3515,Webbmaster och webbadministratörer,3514,1
+3521,Bild- och sändningstekniker,3521,4
+3522,"Ljus-, ljud- och scentekniker",3433;3435;3521,10
+4111,Ekonomiassistenter m.fl.,4311,3
+4112,Löne- och personaladministratörer,4313;4416,2
+4113,Backofficepersonal m.fl.,4312,2
+4114,Marknads- och försäljningsassistenter,4419,5
+4115,Inköps- och orderassistenter,4322,1
+4116,Skolassistenter m.fl.,4110,0
+4117,"Medicinska sekreterare, vårdadministratörer m.fl.",3344,3
+4119,Övriga kontorsassistenter och sekreterare,3314;4110;4120;4131;4132;4312;4413;4419,4
+4211,Croupierer och oddssättare m.fl.,4212,2
+4212,Inkasserare och pantlånare m.fl.,4213;4214,2
+4221,Resesäljare och trafikassistenter m.fl.,4221;4225,4
+4222,Kundtjänstpersonal,4222;4225,2
+4223,Telefonister,4223,2
+4224,Hotellreceptionister m.fl.,4224,7
+4225,Kontorsreceptionister,4226,1
+4226,Marknadsundersökare och intervjuare,4227,1
+4321,Arbetsledare inom lager och terminal,4321,0
+4322,Lager- och terminalpersonal,4321;4322,2
+4323,Transportledare och transportsamordnare,4323,5
+4410,Arkiv- och biblioteksassistenter m.fl.,4411;4415,2
+4420,Brevbärare och postterminalarbetare,4412,2
+5111,Kabinpersonal m.fl.,5111,3
+5112,Tågvärdar och ombordansvariga m.fl.,5112,2
+5113,Guider och reseledare,5113,3
+5120,Kockar och kallskänkor,5120,3
+5131,Hovmästare och servitörer,5131,3
+5132,Bartendrar,5132,3
+5141,Frisörer,5141,4
+5142,Hudterapeuter,5142,1
+5143,Massörer och massageterapeuter,3255,2
+5144,Fotterapeuter,5142,1
+5149,Övriga skönhets- och kroppsterapeuter,5142,6
+5151,Städledare och husfruar,5151;5152,1
+5152,Fastighetsskötare,5153,3
+5161,Begravnings- och krematoriepersonal,5163,3
+5169,Övrig servicepersonal,5162;5169,0
+5221,Säljande butikschefer och avdelningschefer i butik,5221;5222,4
+5222,"Butikssäljare, dagligvaror",5223,0
+5223,"Butikssäljare, fackhandel",5223;7549,3
+5224,Optikerassistenter,3254,1
+5225,Bensinstationspersonal,5245,1
+5226,Uthyrare,5249,6
+5227,Apotekstekniker,5329,1
+5230,Kassapersonal m.fl.,4211;5211;5230,2
+5241,Eventsäljare och butiksdemonstratörer m.fl.,5241;5242;5243,2
+5242,Telefonförsäljare m.fl.,5244,1
+5311,Barnskötare,5311;9111,2
+5312,Elevassistenter m.fl.,5312,1
+5321,"Undersköterskor, hemtjänst, hemsjukvård, äldreboende och habilitering",5321;5322,1
+5323,"Undersköterskor, vård- och specialavdelning och mottagning",5321,2
+5325,Barnsköterskor,5321,0
+5326,Ambulanssjukvårdare,3258,1
+5330,Vårdbiträden,5321;5322,1
+5341,Skötare,5321,1
+5342,"Vårdare, boendestödjare",5321;5322,3
+5343,Personliga assistenter,5321;5322,1
+5349,Övrig vård- och omsorgspersonal,3259;5321;5322;5329,3
+5350,Tandsköterskor,3251,1
+5411,Brandmän,5411,2
+5412,Kriminalvårdare,5413,1
+5413,Väktare och ordningsvakter,5414,9
+5414,SOS-operatörer m.fl.,3152;4223,1
+5419,Övrig bevaknings- och säkerhetspersonal,3411;5419,3
+6111,"Odlare av jordbruksväxter, frukt och bär",6111;6112;6114,2
+6112,Trädgårdsodlare,6113,2
+6113,Trädgårdsanläggare m.fl.,3142;6113,5
+6121,Uppfödare och skötare av lantbrukets husdjur,6121;6122,5
+6122,Uppfödare och skötare av sällskapsdjur,5164;6121,2
+6129,Övriga djuruppfödare och djurskötare,5164;6123;6129,2
+6130,"Växtodlare och djuruppfödare, blandad drift",6130,2
+6210,Skogsarbetare,3141;6210,2
+6221,Fiskodlare,6221,2
+6222,Fiskare,6222,4
+7111,"Träarbetare, snickare m.fl.",7111;7115,2
+7112,Murare m.fl.,7112;7122;7123,2
+7113,Betongarbetare,7114,1
+7114,Anläggningsarbetare,7119,6
+7115,Anläggningsdykare,7541,1
+7116,Ställningsbyggare,7119,1
+7119,Övriga byggnads- och anläggningsarbetare,7111;7119,3
+7121,Takmontörer,7121,1
+7122,Golvläggare,7122,1
+7123,Isoleringsmontörer,7124,0
+7124,Glastekniker,7125,3
+7125,VVS-montörer m.fl.,7126,3
+7126,Kyl- och värmepumpstekniker m.fl.,7127,1
+7131,Målare,7131,2
+7132,Lackerare och industrimålare,7132,4
+7133,Skorstensfejare,7133,2
+7134,Saneringsarbetare m.fl.,7133;7544;9129;9629,6
+7211,Gjutare,7211,1
+7212,Svetsare och gasskärare,7212,4
+7213,Byggnads- och ventilationsplåtslagare,7213,1
+7214,Tunnplåtslagare,7213,1
+7215,Stålkonstruktionsmontörer och grovplåtsslagare,7214;7215,2
+7221,Smeder,7221,1
+7222,Verktygsmakare,7222,1
+7223,"Maskinställare och maskinoperatörer, metallarbete",7223,6
+7224,Slipare m.fl.,7224,2
+7231,Motorfordonsmekaniker och fordonsreparatörer,7231;7234,7
+7232,Flygmekaniker m.fl.,7232,1
+7233,Underhållsmekaniker och maskinreparatörer,7233,6
+7311,Finmekaniker,7222;7311,5
+7312,Guld- och silversmeder,7313,9
+7319,Musikinstrumentmakare och övriga konsthantverkare,7312;7314;7315;7316;7317;7318;7319,14
+7321,Prepresstekniker,7321,2
+7322,Tryckare,7322,1
+7323,Bokbindare m.fl.,7323,2
+7411,Installations- och serviceelektriker,7411,6
+7412,Industrielektriker,7412,5
+7413,Distributionselektriker,7413,5
+7420,Elektronikreparatörer och kommunikationselektriker m.fl.,7421;7422,6
+7521,"Manuella ytbehandlare, trä",7521,1
+7522,"Fin-, inrednings- och möbelsnickare",7115;7522,5
+7523,"Maskinsnickare och maskinoperatörer, träindustri",7523,2
+7531,Skräddare och ateljésömmerskor m.fl.,7531;7532,8
+7532,Sömmare,7533,1
+7533,Tapetserare,7534,2
+7534,Läderhantverkare och skomakare,7535;7536,8
+7611,Slaktare och styckare m.fl.,7511,3
+7612,Bagare och konditorer,7512,4
+7613,Provsmakare och kvalitetsbedömare,7515,1
+8111,Gruv- och stenbrottsarbetare,8111,4
+8112,"Processoperatörer, stenkross- och malmförädling",8112,3
+8113,Brunnsborrare m.fl.,8113,1
+8114,"Maskinoperatörer, cement-, sten- och betongvaror",8114,3
+8115,Bergsprängare,7542,1
+8116,Stenhuggare m.fl.,7113,2
+8121,"Maskinoperatörer, ytbehandling",8122,0
+8122,Valsverksoperatörer,8121;8122,1
+8129,Övriga maskin- och processoperatörer vid stål- och metallverk,8121,1
+8131,"Maskinoperatörer, farmaceutiska produkter",8131,0
+8132,"Maskinoperatörer, kemisktekniska och fotografiska produkter",8131;8132,3
+8141,"Maskinoperatörer, gummiindustri",8141,2
+8142,"Maskinoperatörer, plastindustri",8142,0
+8143,"Maskinoperatörer, pappersvaruindustri",8143,0
+8151,"Maskinoperatörer, blekning, färgning och tvättning",8154;8157;9129,1
+8159,"Övriga maskinoperatörer, textil-, skinn- och läderindustri",8151;8152;8153;8155;8156;8159,3
+8161,"Maskinoperatörer, kött- och fiskberedningsindustri",8160,1
+8162,"Maskinoperatörer, mejeri",8160,1
+8163,"Maskinoperatörer, kvarn-, bageri- och konfektyrindustri",8160,0
+8169,"Övriga maskinoperatörer, livsmedelsindustri m.m.",8160,4
+8171,"Processoperatörer, pappersmassa",8171,2
+8172,"Processoperatörer, papper",8171,1
+8173,"Operatörer inom sågverk, hyvleri och plywood m.m.",8172,2
+8174,"Maskinoperatörer inom ytbehandling, trä",7521,1
+8181,"Maskinoperatörer, påfyllning, packning och märkning",8183,1
+8189,Övriga process- och maskinoperatörer,7549;8181;8189,3
+8191,Drifttekniker vid värme- och vattenverk,3131;3132;8182,1
+8192,"Processövervakare, kemisk industri",3133;3134,3
+8193,"Processövervakare, metallproduktion",3135,0
+8199,Övriga drifttekniker och processövervakare,3139,1
+8211,Fordonsmontörer,8211,6
+8212,"Montörer, elektrisk och elektronisk utrustning",8212,4
+8213,"Montörer, metall-, gummi- och plastprodukter",8219,4
+8214,"Montörer, träprodukter",8219,2
+8219,Övriga montörer,8219,1
+8311,Lokförare,8311,1
+8312,Bangårdspersonal,8312,2
+8321,Taxiförare m.fl.,8322,1
+8329,"Övriga bil-, motorcykel- och cykelförare",8321;8322;9331,3
+8331,Buss- och spårvagnsförare,8331,2
+8332,Lastbilsförare m.fl.,8332,5
+8341,Förare av jordbruks- och skogsmaskiner,8341,3
+8342,Anläggningsmaskinförare m.fl.,8342,8
+8343,Kranförare m.fl.,8343,4
+8344,Truckförare,8344,1
+8350,Matroser och jungmän m.fl.,8350,2
+9111,Städare,9111;9112,3
+9119,Övrig hemservicepersonal m.fl.,5311;9111,3
+9120,"Bilrekonditionerare, fönsterputsare m.fl.",9121;9122;9123;9510,2
+9210,Bärplockare och plantörer m.fl.,9211;9212;9213;9214;9215;9216,1
+9310,Grovarbetare inom bygg och anläggning,9312;9313,1
+9320,Handpaketerare och andra fabriksarbetare,9321;9329,2
+9331,Hamnarbetare,9333,1
+9332,"Ramppersonal, flyttkarlar och varupåfyllare m.fl.",9333;9334,6
+9411,Pizzabagare m.fl.,9411,2
+9412,Restaurang- och köksbiträden m.fl.,9412,2
+9413,Kafé- och konditoribiträden,5246,0
+9520,Torg- och marknadsförsäljare m.fl.,5211;5212;9520,2
+9610,Renhållnings- och återvinningsarbetare,9611;9612;9613,2
+9621,Reklamutdelare och tidningsdistributörer,8189;9621;9622;9623;9629,1
+9622,Vaktmästare m.fl.,8189;9621;9622;9623;9629,3
+9629,Övriga servicearbetare,8189;9510;9621;9622;9623;9629,5

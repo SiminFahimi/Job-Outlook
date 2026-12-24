@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Outlook: Forecasting Demand for Occupations from Swedish Job Ads</title>
+<meta name="author" content="Simin Fahimi">
+<style>
+  @page { size: A4; margin: 20mm 22mm 19mm; @bottom-center { content: counter(page); font: 9pt "Avenir Next", sans-serif; color: #5d6d73; } }
+  body { margin: 0; font: 10.3pt/1.48 Charter, Georgia, serif; color: #1b2428; }
+  h1, h2, h3, th, figcaption, .meta, caption, svg text { font-family: "Avenir Next", Helvetica, sans-serif; }
+  h1 { font-size: 21pt; line-height: 1.2; font-weight: 600; color: #0e3541; margin: 0 0 9pt; }
+  .meta { font-size: 10pt; color: #44545a; margin: 0 0 15pt; }
+  h2 { font-size: 13.5pt; font-weight: 600; color: #0e3541; margin: 19pt 0 5pt; break-after: avoid; }
+  h3 { font-size: 10.6pt; font-weight: 600; color: #0e3541; margin: 12pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+  ul { margin: 0 0 8pt; padding-left: 15pt; } li { margin-bottom: 3.5pt; }
+  .abstract { background: #eef4f5; padding: 11pt 14pt 5pt; margin-bottom: 6pt; }
+  .abstract h2 { margin-top: 0; font-size: 11pt; }
+  figure { margin: 12pt 0 13pt; break-inside: avoid; }
+  figure img, figure svg { width: 100%; display: block; }
+  figcaption, caption { font-size: 8.7pt; line-height: 1.4; color: #44545a; }
+  figcaption { margin-top: 5pt; }
+  caption { text-align: left; margin-bottom: 5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 11pt 0 13pt; font-size: 9.3pt; line-height: 1.35; break-inside: avoid; }
+  th { font-size: 8.5pt; font-weight: 600; text-align: left; vertical-align: bottom; border-bottom: 1pt solid #0e3541; padding: 4pt 8pt 4pt 0; }
+  td { border-bottom: .5pt solid #d3dbde; padding: 4pt 8pt 4pt 0; vertical-align: top; }
+  .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .own td { font-weight: 700; }
+  math { font-size: 11pt; } math[display=block] { margin: 7pt 0 9pt; }
+  code { font: 8.8pt Menlo, monospace; }
+  .refs p { font-size: 8.7pt; line-height: 1.33; padding-left: 18pt; text-indent: -18pt; margin-bottom: 3pt; }
+  a { color: #1f6475; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Job Outlook: Forecasting Demand for Occupations from Swedish Job Ads</h1>
+<p class="meta">Simin Fahimi<br>Technical report, 24 December 2026</p>
+
+<section class="abstract">
+<h2>Abstract</h2>
+<p>Job Outlook is a local web application that takes a job title, forecasts whether demand for that occupation will
+rise or fall in Sweden, and ranks related occupations by their outlook. Demand is measured as the number of new job ads.
+The system keeps a rolling year of 581,849 ads and monthly counts for 400 occupations since 2016, refreshes them daily
+while it runs, and retrains its own models. A frozen multilingual language model with a trainable classifier links text to occupations.
+On ads from an unseen week, it placed the correct occupation among its first five answers in 83.1% of cases, against 71.6% for a
+word-based baseline. A pooled ridge regression with time-decaying sample weights forecasts demand.</p>
+<p>In a rolling-origin backtest of 72 months, the three-month forecast had a 24% lower error than assuming no change and
+predicted the direction of clear changes in 76.0% of cases. It did not beat a simple rule, that half of recent growth
+continues, on error or direction. It did rank pairs of related occupations slightly better, by 0.9 percentage points
+at three months and 2.5 at six. Neither the decaying weights nor an index of exposure to generative AI improved accuracy.</p>
+</section>
+
+<h2>1. Introduction</h2>
+<p>People who choose a career or consider a change often ask whether a job has a future. Official employment statistics
+answer slowly: they appear with a delay and describe the past. Online job ads are timely and detailed, but they are noisy,
+seasonal and not a complete picture of hiring. This project asks how far one can get with open job-ad data alone.</p>
+<p>The work has three aims:</p>
+<ul>
+<li><b>Understand a free-text job title</b> and link it to an official occupation, although most ads are in Swedish and users may write in English.</li>
+<li><b>Forecast the change in demand</b> for that occupation a few months ahead, with a range of uncertainty, and compare it with related occupations.</li>
+<li><b>Stay current without manual work:</b> collect new data, retrain, test the new model, and replace the old one only when it is not worse.</li>
+</ul>
+<p>The main contributions are a complete, reproducible system that runs on one laptop with open data and open models,
+and an evaluation that compares every forecast with simple alternatives and reports where the model adds nothing.</p>
+
+<h2>2. Related work</h2>
+<p>Job ads have been used to forecast employment and shortages. Lovaglio and Mezzanzanica [1] correct online ads for bias
+to forecast new employment in Italy and other EU countries. Dawson et al. [2] predict skill shortages for 132 Australian occupations
+one year ahead from ads and official statistics. Chen et al. [3] provide a benchmark for forecasting demand for skills, and find
+structural breaks and rare skills hard to predict. Whether ads represent real vacancies is an open concern; Dalton, Kahn and Mueller [4]
+report that US postings became more representative between 2007 and 2022. The Swedish ads used here come from the same public source
+as a published study of AI and hiring by Engberg et al. [5].</p>
+<p>This report differs in its target, the relative change in ads for each occupation, and in its focus on a system that updates itself.
+It does not claim a new forecasting method.</p>
+
+<h2>3. Data</h2>
+<table>
+<caption><b>Table 1.</b> Data sources. All are open and need no account.</caption>
+<tr><th>Source</th><th>Used for</th><th>Size in this report</th></tr>
+<tr><td>JobTech, Swedish Public Employment Service: ads</td><td>Text model, related occupations, recent counts</td><td>581,849 ads, 24 Dec 2025 to 23 Dec 2026</td></tr>
+<tr><td>JobTech: archive counts</td><td>Forecasting</td><td>400 occupations, 131 months, about 7.9 million ads</td></tr>
+<tr><td>JobTech taxonomy and ESCO</td><td>Job titles, skills, 21 occupation fields</td><td>19,041 labelled short texts</td></tr>
+<tr><td>ILO index of exposure to generative AI [6]</td><td>Model input and context</td><td>Scores for 393 of 400 occupations</td></tr>
+<tr><td>Hacker News search</td><td>Context only: headlines on AI</td><td>263 headlines in 12 months</td></tr>
+</table>
+<p>Occupations follow SSYK 2012, the Swedish version of the international ISCO-08 classification, at the four-digit level.
+Employers or the service assign an occupation to each ad, which gives a large labelled data set at no extra cost.</p>
+
+<figure><img src="monthly_ads.svg" alt="Line chart of new ads per month, 2016 to 2026">
+<figcaption><b>Figure 1.</b> New job ads per month in the 400 occupations, January 2016 to November 2026. The level is far from stable:
+ads fell in 2020, peaked in 2022 and 2023, and have declined since. The season repeats each year.</figcaption></figure>
+
+<h3>Data quality</h3>
+<p>Three problems in the sources would have silently damaged the results. The first two were found by comparing independent routes to the same number.</p>
+<ul>
+<li><b>Double counting.</b> From April 2025 on, the archive’s grouped statistics report almost twice the true number of ads for most months
+(1.77 to 1.95 times from May). The affected months were counted again, one occupation at a time, from the archive’s totals, which are correct.</li>
+<li><b>Incomplete files.</b> The published quarterly files miss most ads on some days. On one day, 7 of 252 ads were present.
+Every day is now checked against the service, and days with less than 97% of the expected ads are fetched again.</li>
+<li><b>Repeated ads.</b> Employers often publish the same text again. Duplicates are removed from training, and any test ad whose text appeared earlier is excluded.</li>
+</ul>
+
+<h2>4. System</h2>
+<figure>
+<svg viewBox="0 0 680 236" role="img" aria-label="Data flow from sources through the database to two models and the web page">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#5d6d73"/></marker></defs>
+<g fill="#eef4f5" stroke="#2f7a8c">
+<rect x="1" y="20" width="142" height="54" rx="3"/><rect x="1" y="91" width="142" height="54" rx="3"/><rect x="1" y="162" width="142" height="54" rx="3"/>
+<rect x="190" y="78" width="124" height="80" rx="3"/>
+<rect x="361" y="20" width="160" height="76" rx="3"/><rect x="361" y="140" width="160" height="76" rx="3"/>
+</g>
+<rect x="568" y="78" width="111" height="80" rx="3" fill="#0e3541"/>
+<g stroke="#5d6d73" fill="none" stroke-width="1.2" marker-end="url(#a)">
+<path d="M143 47 L187 98"/><path d="M143 118 H187"/><path d="M143 189 L187 138"/>
+<path d="M314 100 L358 62"/><path d="M314 136 L358 174"/><path d="M521 58 L565 98"/><path d="M521 178 L565 138"/>
+</g>
+<g font-size="11.5" fill="#1b2428" text-anchor="middle">
+<text x="72" y="44" font-weight="600">Job ads</text><text x="72" y="60" font-size="10">new days, every update</text>
+<text x="72" y="115" font-weight="600">Monthly counts</text><text x="72" y="131" font-size="10">since January 2016</text>
+<text x="72" y="186" font-weight="600">Titles and skills</text><text x="72" y="202" font-size="10">JobTech, ESCO, ILO</text>
+<text x="252" y="107" font-weight="600">Local database</text><text x="252" y="124" font-size="10">SQLite, 12-month</text><text x="252" y="138" font-size="10">window of ads</text>
+<text x="441" y="47" font-weight="600">Occupation model</text><text x="441" y="64" font-size="10">language model + classifier,</text><text x="441" y="78" font-size="10">replaced only if not worse</text>
+<text x="441" y="167" font-weight="600">Demand forecast</text><text x="441" y="184" font-size="10">weighted ridge regression,</text><text x="441" y="198" font-size="10">settings chosen again each time</text>
+</g>
+<g font-size="11.5" fill="#fff" text-anchor="middle"><text x="623" y="107" font-weight="600">Web page</text><text x="623" y="124" font-size="10">title, outlook,</text><text x="623" y="138" font-size="10">related jobs</text></g>
+</svg>
+<figcaption><b>Figure 2.</b> Data flow. Everything runs on the user’s computer. Text typed by the user is not sent anywhere.</figcaption></figure>
+<p>The system is written in Python and has a small local web server. While it runs, it checks every hour whether a new day of ads is available.
+An update adds the new days, removes ads older than 365 days, recounts the months, retrains the occupation model and recalculates the forecasts.
+A file lock prevents two updates from running together, models are written to a temporary file before they replace the old one,
+and a failed update leaves the last working version in use. A suite of 60 automated tests covers parsing, time splits, model replacement, forecasting and the web server.</p>
+<figure><img src="app.png" alt="Screenshot of the application showing the outlook for software developers" style="width:60%">
+<figcaption><b>Figure 3.</b> The application. The left side shows the three-month outlook, and the right side ranks related occupations by their six-month forecast.</figcaption></figure>
+
+<h2>5. Methods</h2>
+<h3>5.1 From a job title to an occupation</h3>
+<p>A title is resolved in three steps, from the most certain to the least. First, it is looked up in the list of official and alternative
+titles in Swedish and English. If it is missing, as with “Android engineer”, the system uses the headlines of real ads: each word votes for
+occupations in proportion to how often it appears in their headlines, and the votes are multiplied. If the words are too rare or unspecific, a classifier decides.
+The page tells the user which of these routes was used.</p>
+<p>The classifier has two parts. The language model <code>multilingual-e5-small</code> [7] turns a text into a vector of 384 numbers and is never changed.
+A multinomial logistic regression, with occupations weighted equally, maps the vector to an occupation and is trained again at every update.
+It learns from at most 150 recent ads per occupation (50,322 in total) and from 18,489 job titles and skill names,
+because users type a few words and not a whole ad. Each new model is tested on ads of the latest seven days, which are never used for its training.
+It replaces the current model only if its top-five accuracy on the same ads is at least as high.</p>
+
+<h3>5.2 Forecasting demand</h3>
+<p>Let <i>S</i> be the number of ads for occupation <i>i</i> in the <i>H</i> months after month <i>t</i>, and <i>S′</i> the number in the same months one year earlier.
+The target is the log ratio</p>
+<math display="block"><msub><mi>y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mi>log</mi><mo>(</mo><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mn>5</mn><mo>)</mo><mo>−</mo><mi>log</mi><mo>(</mo><msubsup><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup><mo>+</mo><mn>5</mn><mo>)</mo><mo>.</mo></math>
+<p>Comparing equal months removes most of the seasonal pattern, and the constant 5 keeps small counts stable. One ridge regression is shared by all occupations.
+Its inputs are the year-on-year growth over the last 3 and 12 months, each for the occupation, its field and the whole market, plus the ILO exposure score.
+Occupations with fewer than 60 ads in 12 months are not forecast.</p>
+<p><b>Older data counts less.</b> A training example from <i>a</i> months ago receives the weight</p>
+<math display="block"><mi>w</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><msup><mn>0.5</mn><mrow><mi>a</mi><mo>/</mo><mi>h</mi></mrow></msup><mo>,</mo><mspace width="1em"/><mi>h</mi><mo>∈</mo><mo>{</mo><mn>6</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>24</mn><mo>,</mo><mn>48</mn><mo>,</mo><mn>96</mn><mo>}</mo><mspace width="0.4em"/><mtext>months.</mtext></math>
+<p>The half-life <i>h</i> and the strength of the ridge penalty are not set by hand. At every forecast date, the system compares how each combination would have
+performed over the latest 24 months whose outcomes were already known, and uses the best one.</p>
+<p><b>Uncertainty.</b> Ranges and the chance of growth come from the model’s own past errors in those months, separately for small, medium and large occupations.
+The 10th and 90th percentiles of these errors give a range meant to hold in 80% of cases.</p>
+
+<h3>5.3 Related occupations</h3>
+<p>Each occupation is represented by the average vector of its ads, after subtracting what all ads share. The six nearest occupations by cosine similarity are shown as related.
+Of these neighbours, 59.6% belong to the same official field, against 6.3% for random pairs, although the method never sees the fields.</p>
+
+<h2>6. Evaluation</h2>
+<h3>6.1 Occupation model</h3>
+<table>
+<caption><b>Table 2.</b> Finding the right occupation among 384, for 4,000 ads from 17 to 23 December 2026. All models in the upper part learn from ads only.</caption>
+<tr><th>Model</th><th class="n">Correct first</th><th class="n">Correct in first five</th></tr>
+<tr><td>Word baseline (TF-IDF centroids)</td><td class="n">49.3%</td><td class="n">71.6%</td></tr>
+<tr><td>Language model, trained on data 180 days old</td><td class="n">56.2%</td><td class="n">82.1%</td></tr>
+<tr class="own"><td>Language model, trained on current data</td><td class="n">58.4%</td><td class="n">83.1%</td></tr>
+<tr><td>Deployed version, also trained on titles and skills</td><td class="n">55.3%</td><td class="n">81.7%</td></tr>
+</table>
+<p>The language model gains 10.2 to 12.9 percentage points over the word baseline in the first five answers (95% bootstrap interval).
+Retraining after 180 days gains 1.0 to 3.4 points in the first answer and 0.1 to 2.0 in the first five, so frequent updates help, but modestly.</p>
+<p>Adding short texts involves a trade-off. On 360 skill names withheld from training, the share with a suitable occupation in the first five rose from 56.9% to 76.9%,
+while accuracy on full ads fell by 1.5 points. Because users type short texts, the deployed version accepts this cost.</p>
+
+<h3>6.2 Design of the forecast backtest</h3>
+<p>The past was replayed month by month. At each forecast date, the model was trained, and its settings chosen, using only outcomes already known at that date.
+The three-month test covers 72 forecast dates from September 2020 to August 2026, with 26,117 forecasts. The six-month test covers 60 dates with 21,948 forecasts.
+Three measures are reported:</p>
+<ul>
+<li><b>Error:</b> the mean absolute error of the log ratio. A value of 0.26 corresponds to being wrong by a factor of about 1.3.</li>
+<li><b>Direction:</b> how often the sign was right when demand changed clearly, by more than about 10%.</li>
+<li><b>Pairs:</b> of two occupations in the same field with clearly different outcomes, how often the better one was ranked higher. Guessing gives 50%.</li>
+</ul>
+<p>Two baselines are used: <i>no change</i> against last year, and the <i>half-growth rule</i>, which assumes that half of the growth seen in the last three months continues.
+Two variants of the model test its design: equal weights for all years, and no AI exposure score. Intervals use a block bootstrap over six-month blocks, because neighbouring forecasts overlap.</p>
+
+<h3>6.3 Forecast results</h3>
+<table>
+<caption><b>Table 3.</b> Backtest results, averaged over forecast dates. Lower error is better; higher direction and pairs are better.</caption>
+<tr><th rowspan="2">Method</th><th colspan="3" style="border-bottom:0;padding-left:14pt">3 months ahead</th><th colspan="3" style="border-bottom:0;padding-left:14pt">6 months ahead</th></tr>
+<tr><th class="n">Error</th><th class="n">Direction</th><th class="n">Pairs</th><th class="n">Error</th><th class="n">Direction</th><th class="n">Pairs</th></tr>
+<tr><td>No change</td><td class="n">0.343</td><td class="n">n/a</td><td class="n">50.0%</td><td class="n">0.308</td><td class="n">n/a</td><td class="n">50.0%</td></tr>
+<tr><td>Half-growth rule</td><td class="n">0.264</td><td class="n">76.0%</td><td class="n">70.1%</td><td class="n">0.237</td><td class="n">76.0%</td><td class="n">68.5%</td></tr>
+<tr class="own"><td>Model</td><td class="n">0.262</td><td class="n">76.0%</td><td class="n">70.9%</td><td class="n">0.267</td><td class="n">71.8%</td><td class="n">71.0%</td></tr>
+<tr><td>Model, equal weights</td><td class="n">0.261</td><td class="n">76.3%</td><td class="n">71.0%</td><td class="n">0.251</td><td class="n">76.1%</td><td class="n">71.1%</td></tr>
+<tr><td>Model, no AI exposure</td><td class="n">0.262</td><td class="n">75.9%</td><td class="n">70.9%</td><td class="n">0.267</td><td class="n">71.8%</td><td class="n">71.0%</td></tr>
+</table>
+<ul>
+<li><b>The model is clearly better than assuming no change.</b> Its error is lower by 0.043 to 0.131 at three months and by 0.008 to 0.068 at six.</li>
+<li><b>It does not beat the half-growth rule on error or direction.</b> At three months the difference in error lies between −0.013 and +0.008. At six months the model’s average is worse, but that interval also includes zero (−0.005 to +0.064).</li>
+<li><b>It ranks occupations slightly better than the rule.</b> The gain in pairs is 0.6 to 1.3 points at three months and 1.4 to 3.6 at six. This is why the application uses six-month forecasts only to rank related occupations.</li>
+<li><b>Decaying weights did not help.</b> At six months they were worse than equal weights: error was higher by 0.001 to 0.039. The current selection is the longest half-life offered, 96 months.</li>
+<li><b>AI exposure added nothing measurable.</b> All its effects on error are below 0.001.</li>
+<li><b>Twelve months is too far.</b> The model’s error (0.240) was no lower than that of no change (0.236), so the application does not show this horizon.</li>
+</ul>
+<figure><img src="errors.svg" alt="Error by year for three methods at three and six months">
+<figcaption><b>Figure 4.</b> Error by year of the forecast. The recovery after 2020 was hard for every method. At six months, most of the model’s disadvantage comes from 2021 and 2022.</figcaption></figure>
+
+<h3>6.4 Are the stated chances reliable?</h3>
+<p>Ranges meant to hold in 80% of cases held in 76.2% at three months and 75.4% at six. At three months the chances of growth order cases correctly but are somewhat too confident:
+forecasts averaging 10.5% came true in 18.8% of cases, and those averaging 89.5% in 85.9%. At six months, high chances were unreliable: 90.6% on average, but only 53.6% came true.
+The application shows chances for three months only.</p>
+<figure><img src="calibration.svg" alt="Calibration charts for three and six months">
+<figcaption><b>Figure 5.</b> Forecast chance of growth against how often growth followed, in six groups per horizon.</figcaption></figure>
+
+<h2>7. Current outlook</h2>
+<p>With data to November 2026, 357 of 400 occupations can be forecast. The application labels 39 as likely to grow (a chance of at least 65%),
+78 as likely to fall (at most 35%) and leaves the other 240 without a clear direction. Figure 6 shows ten examples.</p>
+<figure><img src="examples.svg" alt="Forecast change and range for ten occupations">
+<figcaption><b>Figure 6.</b> Three-month forecasts from the end of November 2026. Dots are the expected change; lines are ranges meant to hold in 80% of cases. All ten ranges include zero, so even the clearest cases can go the other way.</figcaption></figure>
+
+<h2>8. Limitations</h2>
+<ul>
+<li><b>Ads are not employment.</b> A change in ads can reflect turnover, advertising habits or the use of other sites. The results say nothing about pay or the number of people in work.</li>
+<li><b>No untouched test period remains.</b> The design, including the set of tuning options and the half-growth rule, was refined while looking at results from the same years. Future accuracy may be lower. Only months from December 2026 on are a clean test.</li>
+<li><b>Mild hindsight in one input.</b> The AI exposure index was published in 2025 but is used for all years. It did not improve the results, so no reported gain depends on it.</li>
+<li><b>One test week.</b> The occupation model was compared on ads from a single week in December, which may not represent other seasons.</li>
+<li><b>Labels are imperfect.</b> The occupation chosen for an ad is treated as correct, although employers can choose wrongly.</li>
+<li><b>News is not an input.</b> The headlines cover one year, come from a technology community and rarely name an occupation, so their value for forecasting cannot be tested yet.</li>
+<li><b>One country.</b> Nothing here shows that the results hold outside Sweden.</li>
+</ul>
+
+<h2>9. Conclusion and next steps</h2>
+<p>Open job ads are enough to build a useful, self-updating view of occupational demand on one laptop. The language model clearly improves how titles and ads are understood.
+For forecasting, most of the predictable signal lies in recent growth, and a one-line rule captures nearly all of it. The learned model adds a small but consistent gain in
+ranking related occupations. Two plausible ideas, weighting recent data more and adding AI exposure, did not improve accuracy when tested.</p>
+<p>The most promising next step is to add information that the counts do not contain. The central question is whether changes in the skills named in ads for an occupation help predict
+its later demand, beyond the history of ad counts. Further steps are to log each forecast and score it as new months close, to forecast each occupation’s share of all ads instead of its count,
+and to study the sharp rise in ads in 2021 and 2022, when the six-month forecast did worst.</p>
+
+<h2>Reproducibility and use of AI tools</h2>
+<p>All results come from scripts in the project: <code>study_forecast.py</code> (Table 3, Figures 4 and 5), <code>study_model.py</code> (upper part of Table 2),
+<code>update.py</code> (deployed model) and <code>build_report.py</code> (figures and this document). The random seeds and the language model version are fixed. Because the data window moves daily, later runs will give slightly different numbers.</p>
+<p>The author defined the goals and requirements of the project. An AI assistant was used extensively to write code, run the analyses and draft this report.</p>
+
+<section class="refs">
+<h2>References</h2>
+<p>[1] Lovaglio, P. G., &amp; Mezzanzanica, M. (2026). Forecasting new employment using nonrepresentative online job advertisements with an application to the Italian and EU labor market. <i>Journal of Forecasting</i>, 45(4), 1529–1558. <a href="https://doi.org/10.1002/for.70090">doi.org/10.1002/for.70090</a></p>
+<p>[2] Dawson, N., Rizoiu, M.-A., Johnston, B., &amp; Williams, M.-A. (2020). Predicting skill shortages in labor markets: A machine learning approach. <i>2020 IEEE International Conference on Big Data</i>, 3052–3061. <a href="https://doi.org/10.1109/bigdata50022.2020.9377773">doi.org/10.1109/bigdata50022.2020.9377773</a></p>
+<p>[3] Chen, X., Qin, C., Fang, C., Wang, C., Zhu, C., Zhuang, F., Zhu, H., &amp; Xiong, H. (2024). Job-SDF: A multi-granularity dataset for job skill demand forecasting and benchmarking. <a href="https://arxiv.org/abs/2406.11920">arXiv:2406.11920</a></p>
+<p>[4] Dalton, M., Kahn, L., &amp; Mueller, A. (2026). Do online job postings capture job vacancies? NBER Working Paper 35697. <a href="https://doi.org/10.3386/w35697">doi.org/10.3386/w35697</a></p>
+<p>[5] Engberg et al. (2025). Artificial intelligence, hiring and employment: Job postings evidence from Sweden. <i>Applied Economics Letters</i>, 33(16). <a href="https://doi.org/10.1080/13504851.2025.2497431">doi.org/10.1080/13504851.2025.2497431</a></p>
+<p>[6] Gmyrek et al. (2025). Generative AI and jobs: A refined global index of occupational exposure. ILO Working Paper 140. <a href="https://doi.org/10.54394/HETP0387">doi.org/10.54394/HETP0387</a></p>
+<p>[7] Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., &amp; Wei, F. (2024). Multilingual E5 text embeddings: A technical report. <a href="https://arxiv.org/abs/2402.05672">arXiv:2402.05672</a></p>
+</section>
+</body>
+</html>

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+# Data is re-created by `python run_phase0.py`; only provenance metadata is versioned.
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+models/
+# The page is rewritten at every start of the app.
+reports/index.html
+# An older version of the report; the one in use is reports/job_outlook_report.
+reports/technical_report/

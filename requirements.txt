@@ -1,0 +1,17 @@
+# Data handling and downloads
+pandas>=2.2,<3
+numpy>=1.26
+requests>=2.32
+
+# Charts
+matplotlib>=3.9
+
+# AI: baseline matcher and multilingual sentence embeddings (runs locally, no API key)
+scikit-learn>=1.10
+sentence-transformers>=3.3
+
+# Development: tests and running "# %%" cells in VS Code
+pytest>=8
+ipykernel>=6.29
+
+# Forecasting libraries (statsmodels, xgboost) are added in Phase 4.

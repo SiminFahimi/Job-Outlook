@@ -1,0 +1,46 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "candidate_skills": 13939,
+  "all": {
+    "questions": 1253,
+    "tfidf": {
+      "top_1": 0.505188,
+      "top_5": 0.689545,
+      "mrr": 0.5885
+    },
+    "embedding": {
+      "top_1": 0.543496,
+      "top_5": 0.723863,
+      "mrr": 0.626644
+    },
+    "top_1_gain_95_interval": [
+      0.014366,
+      0.061453
+    ],
+    "top_5_gain_95_interval": [
+      0.012769,
+      0.055068
+    ]
+  },
+  "different_wording": {
+    "questions": 1036,
+    "tfidf": {
+      "top_1": 0.401544,
+      "top_5": 0.624517,
+      "mrr": 0.502307
+    },
+    "embedding": {
+      "top_1": 0.447876,
+      "top_5": 0.666023,
+      "mrr": 0.548441
+    },
+    "top_1_gain_95_interval": [
+      0.017375,
+      0.074324
+    ],
+    "top_5_gain_95_interval": [
+      0.017375,
+      0.067568
+    ]
+  }
+}

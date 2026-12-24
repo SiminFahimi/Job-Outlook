@@ -1,0 +1,65 @@
+{
+  "eu_panel_isco2": {
+    "countries": 18,
+    "isco2_groups": 35,
+    "years": 7,
+    "cells": 4248
+  },
+  "eurostat_quarterly_isco1_periods": [
+    "1998-Q1",
+    "2026-Q3"
+  ],
+  "scb_bas_over_register_ratio": {
+    "2020": {
+      "count": 429.0,
+      "mean": 1.0067,
+      "std": 0.0089,
+      "min": 0.9937,
+      "5%": 1.0,
+      "50%": 1.0038,
+      "95%": 1.0221,
+      "max": 1.0787
+    },
+    "2021": {
+      "count": 429.0,
+      "mean": 1.0075,
+      "std": 0.0086,
+      "min": 0.996,
+      "5%": 1.0004,
+      "50%": 1.0047,
+      "95%": 1.0258,
+      "max": 1.0566
+    }
+  },
+  "crosswalk": {
+    "ssyk4_groups": 400,
+    "one_isco4": 301,
+    "several_isco4": 99,
+    "no_isco4": 0,
+    "unique_at_isco1": 370,
+    "unique_at_isco2": 357,
+    "unique_at_isco3": 349,
+    "with_esco_link": 354
+  },
+  "partial_sample_years": [
+    2023,
+    2025
+  ],
+  "ad_density_estimate": {
+    "occupations": 404,
+    "at_least_100_ads_a_year": 342,
+    "at_least_300_ads_a_year": 255,
+    "at_least_1000_ads_a_year": 142
+  },
+  "ai_exposure": {
+    "isco4_occupations": 427,
+    "ssyk4_with_score": 393,
+    "ssyk4_groups": 400
+  },
+  "esco_example": {
+    "title": "data scientist",
+    "code": "2511.3",
+    "essential_skills": 23,
+    "optional_skills": 16
+  }
+}
