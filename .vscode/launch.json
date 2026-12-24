@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open the app (HTML page)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_app.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "1. Phase 0: check all datasets",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_phase0.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2. AI: evaluate the skill matcher",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_skill_matcher.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3. AI: match my own text",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_skill_matcher.py",
+      "args": [
+        "${input:text}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "text",
+      "type": "promptString",
+      "description": "Describe a skill in a few words",
+      "default": "I train machine learning models in Python"
+    }
+  ]
+}
