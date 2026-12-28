@@ -1,0 +1,33 @@
+{
+  "test_ads": 4000,
+  "last_day": "2026-12-23",
+  "fresh": {
+    "top_1": 0.5835,
+    "top_5": 0.8313
+  },
+  "old": {
+    "top_1": 0.5617,
+    "top_5": 0.8213
+  },
+  "words": {
+    "top_1": 0.4933,
+    "top_5": 0.7155
+  },
+  "fresh_minus_words_top_5": [
+    0.102,
+    0.129
+  ],
+  "fresh_minus_old_top_5": [
+    0.0005,
+    0.0195
+  ],
+  "fresh_minus_old_top_1": [
+    0.0095,
+    0.0338
+  ],
+  "english_names": {
+    "names": 384,
+    "top_1": 0.4766,
+    "top_5": 0.776
+  }
+}
